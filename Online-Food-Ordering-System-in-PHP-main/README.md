@@ -189,7 +189,7 @@ The following screenshots are included as a visual reference to the current appl
 
 ![Admin dashboard preview 6](https://user-images.githubusercontent.com/78216965/220665234-0159a808-4dc7-47b2-b48e-499ea64912d3.png)
 
-![Admin dashboard preview 7](https://user-images.githubusercontent.com/78216965/220665318-818c7bff-7b54-4d7b-bc36-6f1e?raw=1)
+![Admin dashboard preview 7](https://user-images.githubusercontent.com/78216965/220665496-113c0b0c-9d1a-41a7-a70c-46e4fefc2682.png)
 
 ## Known limitations and next engineering priorities
 
