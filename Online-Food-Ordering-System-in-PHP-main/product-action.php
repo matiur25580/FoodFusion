@@ -93,10 +93,24 @@ if ($action === 'empty') {
             exit('Unable to update your cart.');
         }
         $result = mysqli_stmt_get_result($stmt);
-        $product = $result ? mysqli_fetch_assoc($result) : null;
+        if (!$result) {
+            error_log('Cart product lookup result retrieval failed: ' . mysqli_stmt_error($stmt));
+            mysqli_stmt_close($stmt);
+            http_response_code(500);
+            exit('Unable to update your cart.');
+        }
+        $product = mysqli_fetch_assoc($result);
+        if ($product === false) {
+            error_log('Cart product lookup row fetch failed: ' . mysqli_stmt_error($stmt));
+            mysqli_free_result($result);
+            mysqli_stmt_close($stmt);
+            http_response_code(500);
+            exit('Unable to update your cart.');
+        }
+        mysqli_free_result($result);
         mysqli_stmt_close($stmt);
 
-        if (!$product) {
+        if ($product === null) {
             http_response_code(404);
             exit('This menu item is not available at the selected restaurant.');
         }
