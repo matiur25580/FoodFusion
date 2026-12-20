@@ -166,7 +166,7 @@ The following screenshots are included as a visual reference to the current appl
 
 ![FoodFusion home page](https://user-images.githubusercontent.com/78216965/220661697-31902983-6bcc-4804-864c-37bca11a9cb1.png)
 
-<p align="center"><img src="images/screenshots/customer-restaurant-selection.webp" alt="Customer Restaurant Selection — restaurant choices with View Menu actions" width="100%"></p>
+![Customer Restaurant Selection — restaurants with View Menu actions](https://raw.githubusercontent.com/matiur25580/FoodFusion/main/Online-Food-Ordering-System-in-PHP-main/images/screenshots/customer-restaurant-selection.webp)
 
 ![Customer login](https://user-images.githubusercontent.com/78216965/220664347-8cbb77a8-8c64-4b4d-9f86-909286401a9e.png)
 
@@ -190,7 +190,7 @@ The following screenshots are included as a visual reference to the current appl
 
 ![Admin dashboard preview 6](https://user-images.githubusercontent.com/78216965/220665234-0156a808-4dc7-47b2-b48e-499ea64912d3.png)
 
-<p align="center"><img src="images/screenshots/admin-dashboard-overview.webp" alt="Admin Dashboard Overview — restaurants, dishes, users, orders and earnings summary" width="100%"></p>
+![Admin Dashboard Overview — restaurants, dishes, users, orders and earnings summary](https://raw.githubusercontent.com/matiur25580/FoodFusion/main/Online-Food-Ordering-System-in-PHP-main/images/screenshots/admin-dashboard-overview.webp)
 
 ## Known limitations and next engineering priorities
 
