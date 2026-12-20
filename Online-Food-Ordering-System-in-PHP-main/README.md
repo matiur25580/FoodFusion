@@ -166,7 +166,7 @@ The following screenshots are included as a visual reference to the current appl
 
 ![FoodFusion home page](https://user-images.githubusercontent.com/78216965/220661697-31902983-6bcc-4804-864c-37bca11a9cb1.png)
 
-![Restaurant listing](https://user-images.githubusercontent.com/78216965/220664145-781e5d6e-e56a-464a-b3aa-c81e837dd943.png)
+<p align="center"><img src="images/screenshots/customer-restaurant-selection.webp" alt="Customer Restaurant Selection — restaurant choices with View Menu actions" width="100%"></p>
 
 ![Customer login](https://user-images.githubusercontent.com/78216965/220664347-8cbb77a8-8c64-4b4d-9f86-909286401a9e.png)
 
@@ -178,7 +178,7 @@ The following screenshots are included as a visual reference to the current appl
 
 ![Admin dashboard preview 1](https://user-images.githubusercontent.com/78216965/220664885-02d9d951-6249-4fdf-bf14-4c9c6c060725.png)
 
-<p align="center"><img src="https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png" alt="Administration preview 02 — FoodFusion administrator user-management screen" width="100%"></p>
+<p align="center"><img src="https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png" alt="Administration — user management screen" width="100%"></p>
 
 
 ![Admin dashboard preview 3](https://user-images.githubusercontent.com/78216965/220664963-41a8fd30-b6b9-4bb6-8849-51a4983d6c35.png)
@@ -188,9 +188,9 @@ The following screenshots are included as a visual reference to the current appl
 
 ![Admin dashboard preview 5](https://user-images.githubusercontent.com/78216965/220665181-3d522f74-7b54-4953-9149-5fe0168fc321.png)
 
-![Admin dashboard preview 6](https://user-images.githubusercontent.com/78216965/220665234-0159a808-4dc7-47b2-b48e-499ea64912d3.png)
+![Admin dashboard preview 6](https://user-images.githubusercontent.com/78216965/220665234-0156a808-4dc7-47b2-b48e-499ea64912d3.png)
 
-![Admin dashboard preview 7](https://user-images.githubusercontent.com/78216965/220665496-113c0b0c-9d1a-41a7-a70c-46e4fefc2682.png)
+<p align="center"><img src="images/screenshots/admin-dashboard-overview.webp" alt="Admin Dashboard Overview — restaurants, dishes, users, orders and earnings summary" width="100%"></p>
 
 ## Known limitations and next engineering priorities
 

@@ -81,8 +81,8 @@ The gallery below presents the available project screenshots in one vertical col
 ### 01 — Homepage and food discovery
 ![FoodFusion homepage](https://user-images.githubusercontent.com/78216965/220661697-31902983-6bcc-4804-864c-37bca11a9cb1.png)
 
-### 02 — Restaurant listing
-![Restaurant listing](https://user-images.githubusercontent.com/78216965/220664145-781e5d6e-e56a-464a-b3aa-c81e837dd943.png)
+### 02 — Customer Restaurant Selection
+<p align="center"><img src="./Online-Food-Ordering-System-in-PHP-main/images/screenshots/customer-restaurant-selection.webp" alt="Customer Restaurant Selection — restaurant choices with View Menu actions" width="100%"></p>
 
 ### 03 — Customer login
 ![Customer login](https://user-images.githubusercontent.com/78216965/220664347-8cbb77a8-8c64-4b4d-9f86-909286401a9e.png)
@@ -96,8 +96,8 @@ The gallery below presents the available project screenshots in one vertical col
 ### 06 — Administration preview 01
 ![Administration preview 01](https://user-images.githubusercontent.com/78216965/220664885-02d9d951-6249-4fdf-bf14-4c9c6c060725.png)
 
-### 07 — Administration preview 02
-<p align="center"><img src="https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png" alt="Administration preview 02 — FoodFusion administrator user-management screen" width="100%"></p>
+### 07 — Administration: User Management
+<p align="center"><img src="https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png" alt="Administration — user management screen" width="100%"></p>
 
 
 ### 08 — Administration preview 03
@@ -113,8 +113,8 @@ The gallery below presents the available project screenshots in one vertical col
 ### 11 — Administration preview 06
 ![Administration preview 06](https://user-images.githubusercontent.com/78216965/220665234-0156a808-4dc7-47b2-b48e-499ea64912d3.png)
 
-### 12 — Administration preview 07
-![Administration preview 07](https://user-images.githubusercontent.com/78216965/220665496-113c0b0c-9d1a-41a7-a70c-46e4fefc2682.png)
+### 12 — Admin Dashboard Overview
+<p align="center"><img src="./Online-Food-Ordering-System-in-PHP-main/images/screenshots/admin-dashboard-overview.webp" alt="Admin Dashboard Overview — restaurants, dishes, users, orders and earnings summary" width="100%"></p>
 
 > The administration screenshots are included to show the wider team-built application. My personal contribution remained focused on the home-page and menu frontend.
 
