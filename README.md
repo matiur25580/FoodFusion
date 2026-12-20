@@ -82,7 +82,7 @@ The gallery below presents the available project screenshots in one vertical col
 ![FoodFusion homepage](https://user-images.githubusercontent.com/78216965/220661697-31902983-6bcc-4804-864c-37bca11a9cb1.png)
 
 ### 02 — Customer Restaurant Selection
-<p align="center"><img src="./Online-Food-Ordering-System-in-PHP-main/images/screenshots/customer-restaurant-selection.webp" alt="Customer Restaurant Selection — restaurant choices with View Menu actions" width="100%"></p>
+![Customer Restaurant Selection — restaurants with View Menu actions](https://raw.githubusercontent.com/matiur25580/FoodFusion/main/Online-Food-Ordering-System-in-PHP-main/images/screenshots/customer-restaurant-selection.webp)
 
 ### 03 — Customer login
 ![Customer login](https://user-images.githubusercontent.com/78216965/220664347-8cbb77a8-8c64-4b4d-9f86-909286401a9e.png)
@@ -114,7 +114,7 @@ The gallery below presents the available project screenshots in one vertical col
 ![Administration preview 06](https://user-images.githubusercontent.com/78216965/220665234-0156a808-4dc7-47b2-b48e-499ea64912d3.png)
 
 ### 12 — Admin Dashboard Overview
-<p align="center"><img src="./Online-Food-Ordering-System-in-PHP-main/images/screenshots/admin-dashboard-overview.webp" alt="Admin Dashboard Overview — restaurants, dishes, users, orders and earnings summary" width="100%"></p>
+![Admin Dashboard Overview — restaurants, dishes, users, orders and earnings summary](https://raw.githubusercontent.com/matiur25580/FoodFusion/main/Online-Food-Ordering-System-in-PHP-main/images/screenshots/admin-dashboard-overview.webp)
 
 > The administration screenshots are included to show the wider team-built application. My personal contribution remained focused on the home-page and menu frontend.
 
