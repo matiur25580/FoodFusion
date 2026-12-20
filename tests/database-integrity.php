@@ -75,6 +75,13 @@ assert_true(str_contains($categoryUpdateSource, 'http_response_code(404)'), 'Adm
 $adminGuardSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/auth_guard.php');
 assert_true(is_string($adminGuardSource) && str_contains($adminGuardSource, 'getimagesize(') && str_contains($adminGuardSource, 'new finfo(FILEINFO_MIME_TYPE)') && str_contains($adminGuardSource, 'move_uploaded_file('), 'Admin uploads must validate detected image content and use a generated destination.');
 assert_true(str_contains($adminGuardSource, '1024 * 1024'), 'Admin image uploads must enforce the one-megabyte size limit.');
+$categoryCreateSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/add_category.php');
+assert_true(is_string($categoryCreateSource), 'Unable to read the admin category creation handler.');
+assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $categoryCreateSource), 'Admin category creation must not suppress runtime errors.');
+assert_true(str_contains($categoryCreateSource, 'is_string($categoryInput)'), 'Admin category creation must reject non-string input safely.');
+assert_true(str_contains($categoryCreateSource, 'if (!mysqli_stmt_execute($check))'), 'Admin category creation must stop when the duplicate lookup query fails.');
+assert_true(str_contains($categoryCreateSource, 'if (!$result)'), 'Admin category creation must stop when lookup results cannot be retrieved.');
+
 $adminValidationFiles = [
     'admin/add_restaurant.php',
     'admin/update_restaurant.php',
