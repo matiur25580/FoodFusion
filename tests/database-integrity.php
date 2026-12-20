@@ -78,6 +78,10 @@ foreach ($adminValidationFiles as $relativePath) {
     assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $source), 'Admin pages must not suppress runtime errors: ' . $relativePath);
     assert_true(str_contains($source, "\$error = '';") && str_contains($source, "\$success = '';"), 'Admin form feedback must be initialized: ' . $relativePath);
 }
+$menuEditSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_menu.php');
+$restaurantEditSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_restaurant.php');
+assert_true(is_string($menuEditSource) && str_contains($menuEditSource, 'Dish edit form lookup prepare failed:') && str_contains($menuEditSource, 'Dish edit form lookup failed:'), 'Menu edit form must fail safely when its record lookup fails.');
+assert_true(is_string($restaurantEditSource) && str_contains($restaurantEditSource, 'Restaurant edit form lookup prepare failed:') && str_contains($restaurantEditSource, 'Restaurant edit form lookup failed:'), 'Restaurant edit form must fail safely when its record lookup fails.');
 $menuUpdateSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_menu.php');
 assert_true(is_string($menuUpdateSource) && str_contains($menuUpdateSource, "\$validPrice = preg_match("), 'Menu updates must use strict decimal price validation.');
 assert_true(str_contains($menuUpdateSource, "mysqli_stmt_bind_param(\$stmt, 'issssi'"), 'Menu update must preserve validated decimal input as a string.');
