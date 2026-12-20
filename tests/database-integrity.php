@@ -82,6 +82,10 @@ foreach (['Home page' => $homePageSource, 'Restaurant listing page' => $restaura
 assert_true(str_contains($homePageSource, 'Unable to load popular dishes') && str_contains($homePageSource, 'Unable to load featured restaurants'), 'Home page database failures must be logged.');
 assert_true(str_contains($restaurantPageSource, 'Unable to load restaurant listing') && str_contains($restaurantPageSource, 'Unable to load restaurants right now.'), 'Restaurant listing failures must be logged and handled generically.');
 assert_true(str_contains($dishesPageSource, 'Unable to execute restaurant lookup') && str_contains($dishesPageSource, 'Unable to retrieve restaurant menu results') && str_contains($dishesPageSource, 'Unable to execute restaurant menu query'), 'Dish listing must handle statement execution and result retrieval failures.');
+$cartActionSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/product-action.php');
+assert_true(is_string($cartActionSource), 'Unable to read the cart product action handler.');
+assert_true(str_contains($cartActionSource, 'Cart product lookup result retrieval failed:') && str_contains($cartActionSource, 'Cart product lookup row fetch failed:'), 'Cart product lookup must distinguish database result failures from missing products.');
+assert_true(str_contains($cartActionSource, 'if ($product === null)') && str_contains($cartActionSource, 'http_response_code(500);'), 'Cart product lookup failures must return a server error while missing products remain not found.');
 $categoryUpdateSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_category.php');
 assert_true(is_string($categoryUpdateSource), 'Unable to read the admin category update handler.');
 assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $categoryUpdateSource), 'Admin category updates must not suppress runtime errors.');
