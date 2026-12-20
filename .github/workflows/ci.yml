@@ -36,6 +36,9 @@ jobs:
           find . -type f -name '*.php' -not -path './vendor/*' -print0 \
             | xargs -0 -r -n1 php -l
 
+      - name: Run image upload security tests
+        run: php tests/image-upload-security.php
+
   database-integration:
     name: MySQL schema, admin bootstrap, cart and order lifecycle
     runs-on: ubuntu-latest
