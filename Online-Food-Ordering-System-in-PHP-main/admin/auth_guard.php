@@ -4,6 +4,7 @@
  * Include before any response output.
  */
 require_once __DIR__ . '/../connection/session.php';
+require_once __DIR__ . '/../connection/image_upload.php';
 
 $adminSessionId = $_SESSION['adm_id'] ?? null;
 if ((!is_int($adminSessionId) && !(is_string($adminSessionId) && ctype_digit($adminSessionId))) ||
@@ -77,19 +78,23 @@ function admin_csrf_input(): string
 /** Validate and store an uploaded raster image using its detected content type. */
 function admin_store_image(array $upload, string $directory): ?string
 {
+    $temporaryPath = $upload['tmp_name'] ?? null;
     if (($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK ||
-        empty($upload['tmp_name']) || !is_uploaded_file($upload['tmp_name'])) {
+        !is_string($temporaryPath) || $temporaryPath === '' || !is_uploaded_file($temporaryPath)) {
         return null;
     }
-    $size = (int) ($upload['size'] ?? 0);
-    if ($size < 1 || $size > 1024 * 1024) {
+    $size = filesize($temporaryPath);
+    if ($size === false || $size < 1 || $size > 1024 * 1024) {
         return null;
     }
-    $imageInfo = @getimagesize($upload['tmp_name']);
+    $imageInfo = @getimagesize($temporaryPath);
+    if (!$imageInfo || !app_image_dimensions_are_safe($imageInfo)) {
+        return null;
+    }
     $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $mime = $finfo->file($upload['tmp_name']);
+    $mime = $finfo->file($temporaryPath);
     $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif'];
-    if (!$imageInfo || !isset($extensions[$mime]) || ($imageInfo['mime'] ?? '') !== $mime) {
+    if (!is_string($mime) || !isset($extensions[$mime]) || ($imageInfo['mime'] ?? '') !== $mime) {
         return null;
     }
     $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
