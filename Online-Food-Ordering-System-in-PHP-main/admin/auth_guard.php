@@ -99,7 +99,7 @@ function admin_store_image(array $upload, string $directory): ?string
     }
     $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
     $target = rtrim($directory, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $filename;
-    if (!is_dir($directory) || !is_writable($directory) || !move_uploaded_file($upload['tmp_name'], $target)) {
+    if (!is_dir($directory) || !is_writable($directory) || !move_uploaded_file($temporaryPath, $target)) {
         return null;
     }
     return $filename;
