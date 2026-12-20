@@ -306,8 +306,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
                                                 <div class="form-body">
                                                     <?php
                                                                 $lookup = mysqli_prepare($db, 'SELECT * FROM restaurant WHERE rs_id = ? LIMIT 1');
+                                                                if (!$lookup) {
+                                                                    error_log('Restaurant edit form lookup prepare failed: ' . mysqli_error($db));
+                                                                    http_response_code(500);
+                                                                    exit('Unable to load the restaurant right now.');
+                                                                }
                                                                 mysqli_stmt_bind_param($lookup, 'i', $restaurantId);
-                                                                mysqli_stmt_execute($lookup);
+                                                                if (!mysqli_stmt_execute($lookup)) {
+                                                                    error_log('Restaurant edit form lookup failed: ' . mysqli_stmt_error($lookup));
+                                                                    mysqli_stmt_close($lookup);
+                                                                    http_response_code(500);
+                                                                    exit('Unable to load the restaurant right now.');
+                                                                }
                                                                 $lookupResult = mysqli_stmt_get_result($lookup);
                                                                 $row = $lookupResult ? mysqli_fetch_assoc($lookupResult) : null;
                                                                 mysqli_stmt_close($lookup);
