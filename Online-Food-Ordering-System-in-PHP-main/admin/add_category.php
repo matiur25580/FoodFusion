@@ -8,15 +8,16 @@
 <html lang="en">
 <?php
 require_once __DIR__ . '/../connection/connect.php';
-error_reporting(0);
-// auth_guard.php has already started the hardened admin session.
 
+$error = '';
+$success = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     admin_require_csrf_post();
-    $categoryName = trim((string) ($_POST['c_name'] ?? ''));
+    $categoryInput = $_POST['c_name'] ?? null;
+    $categoryName = is_string($categoryInput) ? trim($categoryInput) : '';
 
-    if ($categoryName === '' || mb_strlen($categoryName) > 100) {
+    if ($categoryName === '' || mb_strlen($categoryName, 'UTF-8') > 100) {
         $error = '<div class="alert alert-danger">Enter a category name of 1–100 characters.</div>';
     } else {
         $check = mysqli_prepare($db, 'SELECT c_id FROM res_category WHERE c_name = ? LIMIT 1');
@@ -25,35 +26,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
             $error = '<div class="alert alert-danger">Unable to save the category. Please try again.</div>';
         } else {
             mysqli_stmt_bind_param($check, 's', $categoryName);
-            mysqli_stmt_execute($check);
-            $result = mysqli_stmt_get_result($check);
-            $exists = $result && mysqli_fetch_assoc($result);
-            mysqli_stmt_close($check);
-
-            if ($exists) {
-                $error = '<div class="alert alert-danger">Category already exists.</div>';
+            if (!mysqli_stmt_execute($check)) {
+                error_log('Category lookup execute failed: ' . mysqli_stmt_error($check));
+                mysqli_stmt_close($check);
+                $error = '<div class="alert alert-danger">Unable to save the category. Please try again.</div>';
             } else {
-                $insert = mysqli_prepare($db, 'INSERT INTO res_category (c_name) VALUES (?)');
-                if (!$insert) {
-                    error_log('Category insert prepare failed: ' . mysqli_error($db));
+                $result = mysqli_stmt_get_result($check);
+                if (!$result) {
+                    error_log('Category lookup result retrieval failed: ' . mysqli_stmt_error($check));
+                    mysqli_stmt_close($check);
                     $error = '<div class="alert alert-danger">Unable to save the category. Please try again.</div>';
                 } else {
-                    mysqli_stmt_bind_param($insert, 's', $categoryName);
-                    if (mysqli_stmt_execute($insert)) {
-                        $success = '<div class="alert alert-success">New category added successfully.</div>';
+                    $exists = mysqli_fetch_assoc($result) !== null;
+                    mysqli_stmt_close($check);
+
+                    if ($exists) {
+                        $error = '<div class="alert alert-danger">Category already exists.</div>';
                     } else {
-                        error_log('Category insert failed: ' . mysqli_stmt_error($insert));
-                        $error = '<div class="alert alert-danger">Unable to save the category. Please try again.</div>';
+                        $insert = mysqli_prepare($db, 'INSERT INTO res_category (c_name) VALUES (?)');
+                        if (!$insert) {
+                            error_log('Category insert prepare failed: ' . mysqli_error($db));
+                            $error = '<div class="alert alert-danger">Unable to save the category. Please try again.</div>';
+                        } else {
+                            mysqli_stmt_bind_param($insert, 's', $categoryName);
+                            if (mysqli_stmt_execute($insert)) {
+                                $success = '<div class="alert alert-success">New category added successfully.</div>';
+                            } else {
+                                error_log('Category insert failed: ' . mysqli_stmt_error($insert));
+                                $error = '<div class="alert alert-danger">Unable to save the category. Please try again.</div>';
+                            }
+                            mysqli_stmt_close($insert);
+                        }
                     }
-                    mysqli_stmt_close($insert);
                 }
             }
         }
     }
 }
 
-
-?>
 <!-- /*!
 * Author Name: Matiur Rahaman.
 * GitHub link: https://github.com/matiur25580
