@@ -64,6 +64,14 @@ foreach ($adminReadOnlyPages as $relativePath) {
     $source = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/' . $relativePath);
     assert_true(is_string($source) && str_contains($source, "require_once __DIR__ . '/auth_guard.php'"), 'Protected admin page must use the centralized identity guard: ' . $relativePath);
 }
+$categoryUpdateSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_category.php');
+assert_true(is_string($categoryUpdateSource), 'Unable to read the admin category update handler.');
+assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $categoryUpdateSource), 'Admin category updates must not suppress runtime errors.');
+assert_true(str_contains($categoryUpdateSource, 'is_string($categoryInput)'), 'Admin category updates must reject non-string input safely.');
+assert_true(str_contains($categoryUpdateSource, 'if (!mysqli_stmt_execute($lookup))'), 'Admin category updates must stop when the initial lookup query fails.');
+assert_true(str_contains($categoryUpdateSource, 'if (!$lookupResult)'), 'Admin category updates must stop when lookup results cannot be retrieved.');
+assert_true(str_contains($categoryUpdateSource, 'http_response_code(404)'), 'Admin category updates must return 404 when the requested category does not exist.');
+
 $adminGuardSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/auth_guard.php');
 assert_true(is_string($adminGuardSource) && str_contains($adminGuardSource, 'getimagesize(') && str_contains($adminGuardSource, 'new finfo(FILEINFO_MIME_TYPE)') && str_contains($adminGuardSource, 'move_uploaded_file('), 'Admin uploads must validate detected image content and use a generated destination.');
 assert_true(str_contains($adminGuardSource, '1024 * 1024'), 'Admin image uploads must enforce the one-megabyte size limit.');

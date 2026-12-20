@@ -8,9 +8,9 @@
                 <html lang="en">
                 <?php
 require_once __DIR__ . '/../connection/connect.php';
-error_reporting(0);
-// auth_guard.php has already started the hardened admin session.
 
+$error = '';
+$success = '';
 
 $categoryId = filter_input(INPUT_GET, 'cat_upd', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 if (!$categoryId) {
@@ -18,11 +18,39 @@ if (!$categoryId) {
     exit('Invalid category identifier.');
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
-    admin_require_csrf_post();
-    $categoryName = trim((string) ($_POST['c_name'] ?? ''));
+$lookup = mysqli_prepare($db, 'SELECT c_name FROM res_category WHERE c_id = ? LIMIT 1');
+if (!$lookup) {
+    error_log('Category update lookup prepare failed: ' . mysqli_error($db));
+    http_response_code(500);
+    exit('Unable to load the category. Please try again.');
+}
+mysqli_stmt_bind_param($lookup, 'i', $categoryId);
+if (!mysqli_stmt_execute($lookup)) {
+    error_log('Category update lookup execute failed: ' . mysqli_stmt_error($lookup));
+    mysqli_stmt_close($lookup);
+    http_response_code(500);
+    exit('Unable to load the category. Please try again.');
+}
+$lookupResult = mysqli_stmt_get_result($lookup);
+if (!$lookupResult) {
+    error_log('Category update lookup result retrieval failed: ' . mysqli_stmt_error($lookup));
+    mysqli_stmt_close($lookup);
+    http_response_code(500);
+    exit('Unable to load the category. Please try again.');
+}
+$row = mysqli_fetch_assoc($lookupResult);
+mysqli_stmt_close($lookup);
+if (!$row) {
+    http_response_code(404);
+    exit('Category not found.');
+}
 
-    if ($categoryName === '' || mb_strlen($categoryName) > 100) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    admin_require_csrf_post();
+    $categoryInput = $_POST['c_name'] ?? null;
+    $categoryName = is_string($categoryInput) ? trim($categoryInput) : '';
+
+    if ($categoryName === '' || mb_strlen($categoryName, 'UTF-8') > 100) {
         $error = '<div class="alert alert-danger">Enter a category name of 1–100 characters.</div>';
     } else {
         $update = mysqli_prepare($db, 'UPDATE res_category SET c_name = ? WHERE c_id = ?');
@@ -31,7 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
             $error = '<div class="alert alert-danger">Unable to update the category. Please try again.</div>';
         } else {
             mysqli_stmt_bind_param($update, 'si', $categoryName, $categoryId);
-            if (mysqli_stmt_execute($update) && mysqli_stmt_affected_rows($update) >= 0) {
+            if (mysqli_stmt_execute($update)) {
+                $row['c_name'] = $categoryName;
                 $success = '<div class="alert alert-success">Category updated successfully.</div>';
             } else {
                 error_log('Category update failed: ' . mysqli_stmt_error($update));
@@ -44,7 +73,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
 
 
 ?>
-
                 <head>
                     <!-- /*!
 * Author Name: Matiur Rahaman.
@@ -380,18 +408,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
                                                     <form action='' method='post'>
                                         <?php echo admin_csrf_input(); ?>
                                                         <div class="form-body">
-                                                            <?php
-                                                                $lookup = mysqli_prepare($db, 'SELECT c_name FROM res_category WHERE c_id = ? LIMIT 1');
-                                                                mysqli_stmt_bind_param($lookup, 'i', $categoryId);
-                                                                mysqli_stmt_execute($lookup);
-                                                                $lookupResult = mysqli_stmt_get_result($lookup);
-                                                                $row = $lookupResult ? mysqli_fetch_assoc($lookupResult) : null;
-                                                                mysqli_stmt_close($lookup);
-                                                                if (!$row) {
-                                                                    http_response_code(404);
-                                                                    exit('Category not found.');
-                                                                }
-                                                            ?>
+                                                            
                                                             <hr>
                                                             <div class="row p-t-20">
                                                                 <div class="col-md-12">
