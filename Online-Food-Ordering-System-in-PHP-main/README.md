@@ -184,6 +184,8 @@ The following screenshots are included as a visual reference to the current appl
 
 ![Admin dashboard preview 4](https://user-images.githubusercontent.com/78216965/220665094-cf456075-395b-4f1c-97f9-19435e6820bb.png)
 
+[Open dashboard screenshot 09 directly](https://user-images.githubusercontent.com/78216965/220665094-cf456075-395b-4f1c-97f9-19435e6820bb.png)
+
 ![Admin dashboard preview 5](https://user-images.githubusercontent.com/78216965/220665181-3d522f74-7b54-4953-9149-5fe0168fc321.png)
 
 ![Admin dashboard preview 6](https://user-images.githubusercontent.com/78216965/220665234-0159a808-4dc7-47b2-b48e-499ea64912d3.png)
