@@ -178,7 +178,9 @@ The following screenshots are included as a visual reference to the current appl
 
 ![Admin dashboard preview 1](https://user-images.githubusercontent.com/78216965/220664885-02d9d951-6249-4fdf-bf14-4c9c6c060725.png)
 
-![Admin dashboard preview 2](https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png)
+<p align="center"><img src="https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png" alt="Administration preview 02 — FoodFusion administrator user-management screen" width="100%"></p>
+
+[Open Administration preview 02 directly](https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png)
 
 ![Admin dashboard preview 3](https://user-images.githubusercontent.com/78216965/220664963-41a8fd30-b6b9-4bb6-8849-51a4983d6c35.png)
 
