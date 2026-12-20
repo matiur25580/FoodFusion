@@ -1,5 +1,4 @@
 <?php require_once __DIR__ . '/auth_guard.php'; ?>
-?>
 <!-- /*!
 * Author Name: Matiur Rahaman.
 * GitHub link: https://github.com/matiur25580
@@ -64,6 +63,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
     }
 }
+?>
 
 <!-- /*!
 * Author Name: Matiur Rahaman.
