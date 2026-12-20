@@ -8,7 +8,6 @@
                 <html lang="en">
                 <?php
 require_once __DIR__ . '/../connection/connect.php';
-error_reporting(0);
 // auth_guard.php initializes the hardened admin session.
 
 
@@ -17,11 +16,15 @@ error_reporting(0);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     admin_require_csrf_post();
     $restaurantId = filter_input(INPUT_POST, 'res_name', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    $title = trim((string) ($_POST['d_name'] ?? ''));
-    $description = trim((string) ($_POST['about'] ?? ''));
-    $priceInput = trim((string) ($_POST['price'] ?? ''));
-    if (!$restaurantId || $title === '' || mb_strlen($title) > 150 || mb_strlen($description) > 500 ||
-        !is_numeric($priceInput) || (float) $priceInput < 0 || (float) $priceInput > 9999999) {
+    $titleInput = $_POST['d_name'] ?? null;
+    $descriptionInput = $_POST['about'] ?? null;
+    $priceValue = $_POST['price'] ?? null;
+    $title = is_string($titleInput) ? trim($titleInput) : '';
+    $description = is_string($descriptionInput) ? trim($descriptionInput) : '';
+    $priceInput = is_string($priceValue) ? trim($priceValue) : '';
+    // Match the DECIMAL(10,2) column without floating-point coercion.
+    $validPrice = preg_match('/^(?:0|[1-9][0-9]{0,6})(?:\\.[0-9]{1,2})?$/', $priceInput) === 1;
+    if (!$restaurantId || $title === '' || mb_strlen($title) > 150 || mb_strlen($description) > 500 || !$validPrice) {
         $error = '<div class="alert alert-danger">Enter valid dish details and a non-negative price.</div>';
     } else {
         $image = admin_store_image($_FILES['file'] ?? [], __DIR__ . '/Res_img/dishes');
@@ -34,8 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
                 error_log('Dish insert prepare failed: ' . mysqli_error($db));
                 $error = '<div class="alert alert-danger">Unable to save the dish. Please try again.</div>';
             } else {
-                $price = (float) $priceInput;
-                mysqli_stmt_bind_param($stmt, 'issds', $restaurantId, $title, $description, $price, $image);
+                mysqli_stmt_bind_param($stmt, 'issss', $restaurantId, $title, $description, $priceInput, $image);
                 if (mysqli_stmt_execute($stmt)) {
                     $success = '<div class="alert alert-success">New dish added successfully.</div>';
                 } else {
