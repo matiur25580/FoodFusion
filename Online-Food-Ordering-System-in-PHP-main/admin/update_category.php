@@ -72,6 +72,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 
 
+?>
                 <head>
                     <!-- /*!
 * Author Name: Matiur Rahaman.
