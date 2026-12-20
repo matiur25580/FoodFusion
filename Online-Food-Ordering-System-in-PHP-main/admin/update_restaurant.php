@@ -40,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
         $opening === '' || $closing === '' || $days === '' || $address === '' || mb_strlen($address) > 500) {
         $error = '<div class="alert alert-danger">Enter valid restaurant details.</div>';
     } else {
+        $existing = null;
         $lookup = mysqli_prepare($db, 'SELECT image FROM restaurant WHERE rs_id = ? LIMIT 1');
         if (!$lookup) {
             error_log('Restaurant lookup prepare failed: ' . mysqli_error($db));
@@ -52,6 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
             $existing = $lookupResult ? mysqli_fetch_assoc($lookupResult) : null;
             if (!$lookupExecuted) {
                 error_log('Restaurant lookup failed: ' . mysqli_stmt_error($lookup));
+                http_response_code(500);
+                $error = '<div class="alert alert-danger">Unable to load the restaurant. Please try again.</div>';
             }
             mysqli_stmt_close($lookup);
         }
@@ -61,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
             http_response_code(404);
             exit('Restaurant not found.');
         }
-        $image = (string) $existing['image'];
+        $image = (string) ($existing['image'] ?? '');
         $newImage = null;
         $uploadError = $_FILES['file']['error'] ?? UPLOAD_ERR_NO_FILE;
         if ($uploadError !== UPLOAD_ERR_NO_FILE) {
