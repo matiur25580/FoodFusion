@@ -8,6 +8,9 @@
                 <html lang="en">
                 <?php
 require_once __DIR__ . '/../connection/connect.php';
+
+$error = '';
+$success = '';
 // auth_guard.php initializes the hardened admin session.
 
 
