@@ -1,152 +1,214 @@
-# Online-Food-Ordering-System-in-PHP
+# FoodFusion — Online Food Ordering System
 
-Online Food Ordering System in PHP
+A PHP and MySQL web application for discovering restaurants, browsing menus, managing a customer cart, placing orders, and operating restaurant and order workflows through an administration area.
 
-### Available Features:
+**Repository:** [matiur25580/FoodFusion](https://github.com/matiur25580/FoodFusion)  
+**Application:** PHP 8.2 · MySQL 8 · MySQLi · Bootstrap · HTML · CSS · JavaScript
 
-<li> Online Food Preview
-<li> User Account Create
-<li> Food Order 
-<li> Food Order Manage
-<li> Admin Panel
-<li> Deshbord
-<li> User Management
-<li> Resturent Add
-<li> Resturent Management
-<li> Resturent Category Add
-<li> Catagory Management
-<li> Menus
-<li> Order
-<li> Order Management
-<li> Order and Delivary Management
-<li> Etc.
+---
 
-### Instructions: How to Run?
+## Project overview
 
-1.  After you finish downloading the project, unzip the project file and head over to your XAMPP/Laragon directory. <br/>
-2.  There you’ll find a folder named “htdocs/www”. <br/>
-3.  Inside the “htdocs” folder, paste the project folder (not the .zip one, but the extracted one). <br/>
-4.  Open your favorite browser; we recommend using Google Chrome or Mozilla Firefox. <br/>
-5.  Then, go to the URL “http://localhost/phpmyadmin“. <br/>
-6.  Create a Database "code_camp_bd_fos". <br/>
-7.  Click on the “Import” tab and choose the database file (.sql) which is provided under the folder naming “DATABASE FILE”. <br/>
-8.  After setting up all these, go to the URL “http://localhost/[ PROJECT_FOLDER_NAME ]/“ <br/>
-9.  All the login details are provided inside the project folder, check that out and enter them in order to use it. <br/>
+FoodFusion demonstrates a complete food-ordering workflow with separate customer and administrator experiences. Customers can explore restaurant listings and menus, create an account, maintain a restaurant-scoped cart, place orders, and review order history. Administrators manage restaurant data, menu items, customers, and order operations.
 
-### Admin Login Info Details
+The codebase also includes security and data-integrity controls intended to make the traditional PHP application safer to operate and easier to validate.
 
-Email : ccbd <br/> Password: Watch This Youtube <a href = "https://www.youtube.com/watch?v=cQNX1PgWqL4&lc=UgxOVgDFfPgSoNiGlzJ4AaABAg" target="_blank"> Video </a> <br/> Subcribe my You tube Channel \***\* <a href="https://www.youtube.com/channel/UChYhUxkwDNialcxj-OFRcDw" target="_blank">Subscribe</a> \*\***
+## Key capabilities
 
-Subcribe my You tube Channel \***\* <a href="https://www.youtube.com/channel/UChYhUxkwDNialcxj-OFRcDw" target="_blank">Subscribe</a> \*\***
+### Customer experience
+- Browse restaurants and their menu items.
+- Register and authenticate customer accounts.
+- Add, update, and remove cart items.
+- Keep an active cart scoped to a single restaurant.
+- Review an order before checkout.
+- Place orders using current database prices rather than client-submitted prices.
+- View order history and order status.
 
-Author : MH RONY <br/> Website Link: https://developerrony.com <br /> GitHub Link: https://github.com/dev-mhrony <br /> Youtube Video Link:https://www.youtube.com/channel/UChYhUxkwDNialcxj-OFRcDw <br /> Youtube Channel Link: https://www.youtube.com/channel/UChYhUxkwDNialcxj-OFRcDw
+### Administration
+- Dedicated administrator sign-in and protected admin pages.
+- Restaurant, category, menu, customer, and order management screens.
+- Order status and delivery-management workflows.
+- Initial administrator bootstrap utility is provided under `scripts/create_initial_admin.php`.
 
-## Frontend Preview
+### Security and data integrity
+- Prepared MySQLi statements for database operations.
+- Password hashing with PHP's password API, including a compatibility upgrade path for legacy MD5 hashes after successful authentication.
+- Session cookie hardening, session ID rotation after authentication, and CSRF tokens for protected POST actions.
+- Persistent authentication throttling scoped to account identifiers and client IP addresses.
+- Server-side validation of cart item IDs, quantities, restaurant ownership, and current prices.
+- Transactional order creation with dish rows locked during checkout.
+- Upload validation for supported raster image types in the admin image helper.
+- Database errors are logged server-side while generic messages are returned to users.
 
-![screencapture-localhost-OnlineFood-PHP-2023-02-22-20_44_35](https://user-images.githubusercontent.com/78216965/220661697-31902983-6bcc-4804-864c-37bca11a9cb1.png)
+> Security controls are implemented in the application, but this README does not claim an independent penetration test or production security certification.
 
-![screencapture-localhost-OnlineFood-PHP-restaurants-php-2023-02-22-20_44_47](https://user-images.githubusercontent.com/78216965/220664145-7817eed5-e56a-464a-b3aa-c81e837dd943.png)
+## Technology stack
 
-![screencapture-localhost-OnlineFood-PHP-login-php-2023-02-22-20_44_59](https://user-images.githubusercontent.com/78216965/220664347-8cbb77a8-8c64-4b4d-9f86-909286401a9e.png)
+| Area | Technology |
+|---|---|
+| Server-side | PHP 8.2 |
+| Database | MySQL 8 / InnoDB |
+| Database access | MySQLi with prepared statements |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Web server | Apache |
+| Containerization | Docker |
+| Continuous integration | GitHub Actions |
 
-![screencapture-localhost-OnlineFood-PHP-registration-php-2023-02-22-20_45_09](https://user-images.githubusercontent.com/78216965/220664419-cc79fae6-e834-426f-9950-93cd3ec77a26.png)
+## Application structure
 
-![screencapture-localhost-OnlineFood-PHP-your-orders-php-2023-02-22-20_46_27](https://user-images.githubusercontent.com/78216965/220664502-693d905d-928e-4867-ac70-587f424c5d85.png)
+```text
+Online-Food-Ordering-System-in-PHP-main/
+├── admin/                 # Administrator interface and workflows
+├── connection/            # Database, session, cart, checkout and security helpers
+├── css/                   # Stylesheets
+├── images/                # Application and menu imagery
+├── include/               # Shared presentation components
+├── tests/                 # Database integrity and workflow checks
+├── DATABASE FILE/         # SQL schema, seed data and migrations
+├── checkout.php           # Customer checkout flow
+├── dishes.php             # Restaurant menu and cart interaction
+├── login.php              # Customer authentication
+├── registration.php       # Customer registration
+└── your_orders.php        # Customer order history
+```
 
-## Backend Preview
+## Getting started locally
 
-![01](https://user-images.githubusercontent.com/78216965/220664885-02d9d951-6249-4fdf-bf14-4c9c6c060725.png)
+### Prerequisites
 
-![02](https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png)
+- PHP 8.2 or compatible PHP runtime.
+- MySQL 8.0.
+- Apache (XAMPP/Laragon is suitable for local development).
+- PHP extensions: `mysqli` and `fileinfo`.
 
-![03](https://user-images.githubusercontent.com/78216965/220664963-41a8fd30-b6b9-4bb6-8849-51a4983d6c35.png)
+### 1. Clone the repository
 
-![04](https://user-images.githubusercontent.com/78216965/220665094-cf456075-395b-4f1c-97f9-19435e6820bb.png)
+```bash
+git clone https://github.com/matiur25580/FoodFusion.git
+cd FoodFusion/Online-Food-Ordering-System-in-PHP-main
+```
 
-![05](https://user-images.githubusercontent.com/78216965/220665181-3d522f74-7b54-4953-9149-5fe0168fc321.png)
+### 2. Create the database
 
-![06](https://user-images.githubusercontent.com/78216965/220665234-0156a808-4dc7-47b2-b48e-499ea64912d3.png)
+Create a MySQL database, for example:
 
-![07](https://user-images.githubusercontent.com/78216965/220665318-818c7bff-ad34-4d6f-95ce-36eb34565047.png)
+```sql
+CREATE DATABASE code_camp_bd_fos
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+```
 
-![08](https://user-images.githubusercontent.com/78216965/220665496-113b0bc2-009d-41a7-a70c-46e4fefc2682.png)
+Import the schema and sample data from:
 
-## Customer security and cart request flow
+`DATABASE FILE/code_camp_bd_fos.sql`
 
-- Customer sessions are initialized through `connection/session.php` before page output. Session cookies are HttpOnly and SameSite=Lax; Secure is enabled when the request uses HTTPS.
-- Customer login and registration accept POST requests with the shared session CSRF token. Successful login rotates the session ID and CSRF token.
-- Logout uses a confirmation page on GET and performs the actual session/cookie cleanup only after a CSRF-protected POST.
-- Cart changes are handled as POST-only actions included by `dishes.php`. They use the shared CSRF token, validate item IDs and quantities, and load current product data from the database. An item must belong to the restaurant currently being viewed.
-- Checkout re-reads prices from the database and writes all order rows in a transaction. It does not trust cart-supplied prices.
+Apply the SQL migration files in `DATABASE FILE/migrations/` in the documented order when upgrading an existing database. Back up existing data before applying migrations.
 
-### Manual security verification checklist
+### 3. Configure database access
 
-- [ ] Submit cart add/remove/empty requests without a CSRF token and confirm they are rejected.
-- [ ] Submit cart mutations using GET and confirm they are rejected.
-- [ ] Try to add a dish ID belonging to a different restaurant and confirm it is rejected.
-- [ ] Try invalid, array-shaped, zero, negative, and over-limit quantities.
-- [ ] Open `product-action.php` directly and confirm it does not expose the include-only controller.
-- [ ] Open logout confirmation with GET and confirm the session remains active until the CSRF-protected POST is submitted.
-- [ ] Confirm unsupported logout methods return HTTP 405.
-- [ ] Confirm login rotates the session ID and invalidates the previous ID.
-- [ ] Confirm disabled customer accounts cannot log in or continue protected account/order actions.
+Set these environment variables for the PHP process:
 
-These checks are a manual test plan; they are not represented as completed runtime tests.
+| Variable | Description | Local example |
+|---|---|---|
+| `DB_HOST` | MySQL hostname | `127.0.0.1` |
+| `DB_USER` | Database user | `foodfusion_app` |
+| `DB_PASSWORD` | Database password | Set your own secret |
+| `DB_NAME` | Database name | `code_camp_bd_fos` |
 
+Use a dedicated database user with only the permissions the application needs. Do not expose database credentials in source control or use a blank-password root account in a deployed environment.
 
-## Single-restaurant cart boundary
+### 4. Create the first administrator
 
-- An active cart is bound to the first restaurant from which an item is added. Attempts to add or remove items through a different restaurant context are rejected.
-- Checkout re-reads every dish and verifies its current restaurant matches the cart's recorded restaurant before inserting any order rows.
-- Emptying a cart clears both its items and restaurant context. Legacy non-empty carts without a restaurant context are treated as ambiguous and must be cleared before checkout.
-- Automated integration coverage verifies restaurant binding, cross-restaurant rejection, legacy-cart rejection, and clean reset behavior.
+Use the provided `scripts/create_initial_admin.php` bootstrap utility and follow its usage instructions. Create a unique administrator credential; do not reuse credentials from tutorials, screenshots, or sample files. Remove or disable any one-time bootstrap access after initial setup, if applicable.
 
-## Customer order cancellation history
+### 5. Start the application
 
-- Customers can cancel only their own pending orders. The cancellation endpoint verifies ownership and status under a database row lock.
-- A successful cancellation changes the order status to `rejected` and appends a customer-cancellation entry to the order remark history in the same transaction. If either write fails, both are rolled back.
-- Repeated cancellation attempts and attempts against another customer's order are rejected without creating duplicate history entries.
+Place the application directory under your local Apache document root (for example, XAMPP's `htdocs`) and open:
 
-## Admin customer and order data protection
+`http://localhost/Online-Food-Ordering-System-in-PHP-main/`
 
-- The customer list escapes database-backed values before rendering and exposes account block/unblock actions only through CSRF-protected POST requests.
-- Customer status updates accept only the supported values `0` (blocked) and `1` (active), use prepared statements, and reject stale concurrent changes.
-- The customer edit form validates scalar inputs, checks username/email conflicts, uses prepared statements, and hashes a replacement password only when one is supplied.
-- Customer and order records are retained to protect historical order and remark references. Use customer block/unblock controls and the order status lifecycle instead of hard-deleting history.
-- Admin order and customer detail views render database values as escaped text.
+## Docker
 
-### Admin security verification checklist
+A Dockerfile is included in the application directory. Build the image from that directory so the Docker build context contains the PHP application:
 
-- [ ] Submit customer status changes without a CSRF token and confirm they are rejected.
-- [ ] Try array-shaped IDs/status values and status values other than `0` or `1`.
-- [ ] Confirm blocked customers cannot log in or continue protected account/order actions.
-- [ ] Submit customer edit requests with invalid email, phone, overlong fields, duplicate username/email, and array-shaped values.
-- [ ] Confirm leaving the new-password field blank preserves the existing password.
-- [ ] Confirm customer/order list values containing HTML markup render as text.
-- [ ] Confirm customer and order hard-delete endpoints no longer delete historical records.
+```bash
+docker build -t foodfusion .
+docker run --rm -p 10000:10000 \
+  -e DB_HOST=host.docker.internal \
+  -e DB_USER=foodfusion_app \
+  -e DB_PASSWORD=change-me \
+  -e DB_NAME=code_camp_bd_fos \
+  foodfusion
+```
 
-These are manual test cases; they have not been run against a live PHP/MySQL browser environment.
+The database must be reachable from the container. Replace the example credentials and host with values for your environment. For production, use a managed MySQL service, private networking where available, strong secrets, HTTPS, and a persistent database. The container image does not provision or migrate the database automatically.
 
+## Continuous integration
 
-## Admin authentication and session validation
+The GitHub Actions workflow in `.github/workflows/ci.yml` currently runs:
 
-- Protected admin pages load the shared session bootstrap and require a positive numeric admin ID in the session.
-- Every protected admin request verifies that the admin ID still exists and that its stored password hash still matches the fingerprint captured at login. Deleting an admin account or changing its password invalidates existing sessions and the admin CSRF token; database verification failures fail closed.
-- Admin login rejects non-scalar username/password input, uses a generic authentication error, and regenerates the session ID after successful authentication.
-- Legacy 32-character MD5 admin passwords are upgraded to `password_hash()` only after a successful password match. The update is conditional on the stored legacy hash still matching, so a concurrent password change cannot be overwritten; failed upgrades do not establish a session.
-- Admin state-changing requests use the admin-specific CSRF token and POST-only handlers. Logout is a confirmation page on GET/HEAD and requires a CSRF-protected POST to destroy the session and expire its cookie.
-- Dashboard query failures are logged server-side and shown as an unavailable value instead of triggering row-count errors.
+1. PHP syntax validation across the repository.
+2. MySQL 8 integration checks covering schema integrity, administrator bootstrap, cart isolation, and order lifecycle/cancellation behavior.
 
-### Admin authentication regression checklist
+Run the database integration test locally after configuring a disposable test database:
 
-- [ ] Attempt login with array-shaped username/password parameters and confirm a generic invalid-credentials response.
-- [ ] Confirm successful login rotates the session ID and CSRF token.
-- [ ] Delete an admin row or change its password while its session is active and confirm the next protected request invalidates that session.
-- [ ] Simulate a database error during admin-session verification and confirm protected pages fail closed.
-- [ ] Confirm stale or malformed admin session IDs cannot access protected routes.
-- [ ] Confirm unsupported methods on the login/logout routes return HTTP 405.
-- [ ] Confirm logout GET/HEAD does not destroy the session and logout POST without a valid CSRF token is rejected.
-- [ ] Confirm a failed legacy MD5 password upgrade does not create an authenticated admin session.
-- [ ] Confirm dashboard count/earnings query failures are logged and rendered as unavailable.
+```bash
+php tests/database-integrity.php
+```
 
-These are manual verification cases. Browser-level session tests and live PHP/MySQL integration checks have not yet been executed.
+Do not point integration tests at a production database.
+
+## Screenshots
+
+The following screenshots are included as a visual reference to the current application. They are displayed in a single vertical sequence for easier review.
+
+### Customer application
+
+![FoodFusion home page](https://user-images.githubusercontent.com/78216965/220661697-31902983-6bcc-4804-864c-37bca11a9cb1.png)
+
+![Restaurant listing](https://user-images.githubusercontent.com/78216965/220664145-781e5d6e-e56a-464a-b3aa-c81e837dd943.png)
+
+![Customer login](https://user-images.githubusercontent.com/78216965/220664347-8cbb77a8-8c64-4b4d-9f86-909286401a9e.png)
+
+![Customer registration](https://user-images.githubusercontent.com/78216965/220664419-cc79fae6-e834-426f-9950-93cd3ec77a26.png)
+
+![Customer order history](https://user-images.githubusercontent.com/78216965/220664502-693d905d-928e-4867-ac70-587f424c5d85.png)
+
+### Administration
+
+![Admin dashboard preview 1](https://user-images.githubusercontent.com/78216965/220664885-02d9d951-6249-4fdf-bf14-4c9c6c060725.png)
+
+![Admin dashboard preview 2](https://user-images.githubusercontent.com/78216965/220664929-6fcaee2a-a3ad-44cd-8e23-0fd7dd66a990.png)
+
+![Admin dashboard preview 3](https://user-images.githubusercontent.com/78216965/220664963-41a8fd30-b6b9-4bb6-8849-51a4983d6c35.png)
+
+![Admin dashboard preview 4](https://user-images.githubusercontent.com/78216965/220665094-cf456075-395b-4f1c-97f9-19435e6820bb.png)
+
+![Admin dashboard preview 5](https://user-images.githubusercontent.com/78216965/220665181-3d522f74-7b54-4953-9149-5fe0168fc321.png)
+
+![Admin dashboard preview 6](https://user-images.githubusercontent.com/78216965/220665234-0159a808-4dc7-47b2-b48e-499ea64912d3.png)
+
+![Admin dashboard preview 7](https://user-images.githubusercontent.com/78216965/220665496-113c0b0c-9d1a-41a7-a70c-46e4fefc2682.png)
+
+## Known limitations and next engineering priorities
+
+- The current order model stores order-line information in the legacy `users_orders` structure; a normalized order header and order-item model would improve reporting, payment integration, and lifecycle management.
+- Payment gateway integration, automated email/SMS notifications, and delivery-provider integrations are not represented as completed features.
+- Production deployment requires a managed database, environment-specific configuration, HTTPS, backup/restore procedures, and a verified deployment pipeline.
+- The legacy application would benefit from broader automated unit, integration, and browser-level tests, plus accessibility and performance audits.
+
+## Contributing
+
+1. Create a focused feature branch.
+2. Keep changes scoped and document security or database implications.
+3. Run PHP syntax validation and the database integration suite.
+4. Open a pull request with a clear summary, test evidence, and screenshots for UI changes.
+
+## Author
+
+**Matiur Rahaman**  
+GitHub: [@matiur25580](https://github.com/matiur25580)
+
+---
+
+FoodFusion is a portfolio project demonstrating PHP/MySQL application development, customer workflows, administration, transactional data handling, and practical web security controls.
