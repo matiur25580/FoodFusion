@@ -63,7 +63,6 @@ Online-Food-Ordering-System-in-PHP-main/
 ├── css/                   # Stylesheets
 ├── images/                # Application and menu imagery
 ├── include/               # Shared presentation components
-├── scripts/               # Operational utilities, including initial admin bootstrap
 ├── tests/                 # Database integrity and workflow checks
 ├── DATABASE FILE/         # SQL schema, seed data and migrations
 ├── checkout.php           # Customer checkout flow
