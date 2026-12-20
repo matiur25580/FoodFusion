@@ -8,7 +8,8 @@
                 <html lang="en">
                 <?php
 require_once __DIR__ . '/../connection/connect.php';
-error_reporting(0);
+$error = '';
+$success = '';
 // auth_guard.php initializes the hardened admin session.
 
 
@@ -17,14 +18,14 @@ error_reporting(0);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     admin_require_csrf_post();
     $categoryId = filter_input(INPUT_POST, 'c_name', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    $title = trim((string) ($_POST['res_name'] ?? ''));
-    $email = trim((string) ($_POST['email'] ?? ''));
-    $phone = trim((string) ($_POST['phone'] ?? ''));
-    $url = trim((string) ($_POST['url'] ?? ''));
-    $opening = trim((string) ($_POST['o_hr'] ?? ''));
-    $closing = trim((string) ($_POST['c_hr'] ?? ''));
-    $days = trim((string) ($_POST['o_days'] ?? ''));
-    $address = trim((string) ($_POST['address'] ?? ''));
+    $title = is_string($_POST['res_name'] ?? null) ? trim($_POST['res_name']) : '';
+    $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
+    $phone = is_string($_POST['phone'] ?? null) ? trim($_POST['phone']) : '';
+    $url = is_string($_POST['url'] ?? null) ? trim($_POST['url']) : '';
+    $opening = is_string($_POST['o_hr'] ?? null) ? trim($_POST['o_hr']) : '';
+    $closing = is_string($_POST['c_hr'] ?? null) ? trim($_POST['c_hr']) : '';
+    $days = is_string($_POST['o_days'] ?? null) ? trim($_POST['o_days']) : '';
+    $address = is_string($_POST['address'] ?? null) ? trim($_POST['address']) : '';
     $parsedUrl = filter_var($url, FILTER_VALIDATE_URL) ? parse_url($url) : false;
     $urlScheme = is_array($parsedUrl) ? strtolower((string) ($parsedUrl['scheme'] ?? '')) : '';
     if (!$categoryId || $title === '' || mb_strlen($title) > 150 ||

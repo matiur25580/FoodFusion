@@ -8,7 +8,8 @@
                 <html lang="en">
                 <?php
 require_once __DIR__ . '/../connection/connect.php';
-error_reporting(0);
+$error = '';
+$success = '';
 // auth_guard.php initializes the hardened admin session.
 
 
@@ -22,24 +23,39 @@ if (!$menuId) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     admin_require_csrf_post();
     $restaurantId = filter_input(INPUT_POST, 'res_name', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    $title = trim((string) ($_POST['d_name'] ?? ''));
-    $description = trim((string) ($_POST['about'] ?? ''));
-    $priceInput = trim((string) ($_POST['price'] ?? ''));
+    $title = is_string($_POST['d_name'] ?? null) ? trim($_POST['d_name']) : '';
+    $description = is_string($_POST['about'] ?? null) ? trim($_POST['about']) : '';
+    $priceInput = is_string($_POST['price'] ?? null) ? trim($_POST['price']) : '';
+    $validPrice = preg_match('/^(?:0|[1-9][0-9]{0,6})(?:\\.[0-9]{1,2})?$/', $priceInput) === 1;
     if (!$restaurantId || $title === '' || mb_strlen($title) > 150 || mb_strlen($description) > 500 ||
-        !is_numeric($priceInput) || (float) $priceInput < 0 || (float) $priceInput > 9999999) {
+        !$validPrice) {
         $error = '<div class="alert alert-danger">Enter valid dish details and a non-negative price.</div>';
     } else {
+        $existing = null;
         $lookup = mysqli_prepare($db, 'SELECT img FROM dishes WHERE d_id = ? LIMIT 1');
-        mysqli_stmt_bind_param($lookup, 'i', $menuId);
-        mysqli_stmt_execute($lookup);
-        $lookupResult = mysqli_stmt_get_result($lookup);
-        $existing = $lookupResult ? mysqli_fetch_assoc($lookupResult) : null;
-        mysqli_stmt_close($lookup);
-        if (!$existing) {
+        if (!$lookup) {
+            error_log('Dish lookup prepare failed: ' . mysqli_error($db));
+            http_response_code(500);
+            $error = '<div class="alert alert-danger">Unable to load the dish. Please try again.</div>';
+        } else {
+            mysqli_stmt_bind_param($lookup, 'i', $menuId);
+            $lookupExecuted = mysqli_stmt_execute($lookup);
+            $lookupResult = $lookupExecuted ? mysqli_stmt_get_result($lookup) : false;
+            $existing = $lookupResult ? mysqli_fetch_assoc($lookupResult) : null;
+            if (!$lookupExecuted) {
+                error_log('Dish lookup failed: ' . mysqli_stmt_error($lookup));
+                http_response_code(500);
+                $error = '<div class="alert alert-danger">Unable to load the dish. Please try again.</div>';
+            }
+            mysqli_stmt_close($lookup);
+        }
+        if ($error !== '') {
+            // Keep the existing record unchanged when its lookup fails.
+        } elseif (!$existing) {
             http_response_code(404);
             exit('Dish not found.');
         }
-        $image = (string) $existing['img'];
+        $image = (string) ($existing['img'] ?? '');
         $newImage = null;
         $uploadError = $_FILES['file']['error'] ?? UPLOAD_ERR_NO_FILE;
         if ($uploadError !== UPLOAD_ERR_NO_FILE) {
@@ -50,15 +66,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
                 $image = $newImage;
             }
         }
-        if (!isset($error)) {
+        if ($error === '') {
             $stmt = mysqli_prepare($db, 'UPDATE dishes SET rs_id = ?, title = ?, slogan = ?, price = ?, img = ? WHERE d_id = ?');
             if (!$stmt) {
                 if ($newImage !== null) @unlink(__DIR__ . '/Res_img/dishes/' . $newImage);
                 error_log('Dish update prepare failed: ' . mysqli_error($db));
                 $error = '<div class="alert alert-danger">Unable to update the dish. Please try again.</div>';
             } else {
-                $price = (float) $priceInput;
-                mysqli_stmt_bind_param($stmt, 'issdsi', $restaurantId, $title, $description, $price, $image, $menuId);
+                mysqli_stmt_bind_param($stmt, 'issssi', $restaurantId, $title, $description, $priceInput, $image, $menuId);
                 if (mysqli_stmt_execute($stmt)) {
                     $success = '<div class="alert alert-success">Dish updated successfully.</div>';
                 } else {

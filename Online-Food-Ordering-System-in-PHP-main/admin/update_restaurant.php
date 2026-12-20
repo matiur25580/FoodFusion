@@ -8,7 +8,8 @@
                 <html lang="en">
                 <?php
 require_once __DIR__ . '/../connection/connect.php';
-error_reporting(0);
+$error = '';
+$success = '';
 // auth_guard.php initializes the hardened admin session.
 
 
@@ -22,14 +23,14 @@ if (!$restaurantId) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     admin_require_csrf_post();
     $categoryId = filter_input(INPUT_POST, 'c_name', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    $title = trim((string) ($_POST['res_name'] ?? ''));
-    $email = trim((string) ($_POST['email'] ?? ''));
-    $phone = trim((string) ($_POST['phone'] ?? ''));
-    $url = trim((string) ($_POST['url'] ?? ''));
-    $opening = trim((string) ($_POST['o_hr'] ?? ''));
-    $closing = trim((string) ($_POST['c_hr'] ?? ''));
-    $days = trim((string) ($_POST['o_days'] ?? ''));
-    $address = trim((string) ($_POST['address'] ?? ''));
+    $title = is_string($_POST['res_name'] ?? null) ? trim($_POST['res_name']) : '';
+    $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
+    $phone = is_string($_POST['phone'] ?? null) ? trim($_POST['phone']) : '';
+    $url = is_string($_POST['url'] ?? null) ? trim($_POST['url']) : '';
+    $opening = is_string($_POST['o_hr'] ?? null) ? trim($_POST['o_hr']) : '';
+    $closing = is_string($_POST['c_hr'] ?? null) ? trim($_POST['c_hr']) : '';
+    $days = is_string($_POST['o_days'] ?? null) ? trim($_POST['o_days']) : '';
+    $address = is_string($_POST['address'] ?? null) ? trim($_POST['address']) : '';
     $parsedUrl = filter_var($url, FILTER_VALIDATE_URL) ? parse_url($url) : false;
     $urlScheme = is_array($parsedUrl) ? strtolower((string) ($parsedUrl['scheme'] ?? '')) : '';
     if (!$categoryId || $title === '' || mb_strlen($title) > 150 ||
@@ -39,17 +40,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
         $opening === '' || $closing === '' || $days === '' || $address === '' || mb_strlen($address) > 500) {
         $error = '<div class="alert alert-danger">Enter valid restaurant details.</div>';
     } else {
+        $existing = null;
         $lookup = mysqli_prepare($db, 'SELECT image FROM restaurant WHERE rs_id = ? LIMIT 1');
-        mysqli_stmt_bind_param($lookup, 'i', $restaurantId);
-        mysqli_stmt_execute($lookup);
-        $lookupResult = mysqli_stmt_get_result($lookup);
-        $existing = $lookupResult ? mysqli_fetch_assoc($lookupResult) : null;
-        mysqli_stmt_close($lookup);
-        if (!$existing) {
+        if (!$lookup) {
+            error_log('Restaurant lookup prepare failed: ' . mysqli_error($db));
+            http_response_code(500);
+            $error = '<div class="alert alert-danger">Unable to load the restaurant. Please try again.</div>';
+        } else {
+            mysqli_stmt_bind_param($lookup, 'i', $restaurantId);
+            $lookupExecuted = mysqli_stmt_execute($lookup);
+            $lookupResult = $lookupExecuted ? mysqli_stmt_get_result($lookup) : false;
+            $existing = $lookupResult ? mysqli_fetch_assoc($lookupResult) : null;
+            if (!$lookupExecuted) {
+                error_log('Restaurant lookup failed: ' . mysqli_stmt_error($lookup));
+                http_response_code(500);
+                $error = '<div class="alert alert-danger">Unable to load the restaurant. Please try again.</div>';
+            }
+            mysqli_stmt_close($lookup);
+        }
+        if ($error !== '') {
+            // Keep the existing record unchanged when its lookup fails.
+        } elseif (!$existing) {
             http_response_code(404);
             exit('Restaurant not found.');
         }
-        $image = (string) $existing['image'];
+        $image = (string) ($existing['image'] ?? '');
         $newImage = null;
         $uploadError = $_FILES['file']['error'] ?? UPLOAD_ERR_NO_FILE;
         if ($uploadError !== UPLOAD_ERR_NO_FILE) {
@@ -60,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
                 $image = $newImage;
             }
         }
-        if (!isset($error)) {
+        if ($error === '') {
             $stmt = mysqli_prepare($db, 'UPDATE restaurant SET c_id = ?, title = ?, email = ?, phone = ?, url = ?, o_hr = ?, c_hr = ?, o_days = ?, address = ?, image = ? WHERE rs_id = ?');
             if (!$stmt) {
                 if ($newImage !== null) @unlink(__DIR__ . '/Res_img/' . $newImage);
