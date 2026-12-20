@@ -2,7 +2,6 @@
 require_once __DIR__ . "/connection/session.php";
 include("connection/connect.php");
 require_once __DIR__ . "/connection/output.php";
-error_reporting(0);
 $cartCsrfToken = app_csrf_token();
 define('APP_DISHES_CART_CONTEXT', true);
 $restaurantId = filter_input(INPUT_GET, 'res_id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -86,9 +85,21 @@ include_once 'product-action.php';
             exit('Unable to load this restaurant.');
         }
         mysqli_stmt_bind_param($restaurantQuery, 'i', $restaurantId);
-        mysqli_stmt_execute($restaurantQuery);
+        if (!mysqli_stmt_execute($restaurantQuery)) {
+            error_log('Unable to execute restaurant lookup: ' . mysqli_stmt_error($restaurantQuery));
+            mysqli_stmt_close($restaurantQuery);
+            http_response_code(500);
+            exit('Unable to load this restaurant.');
+        }
         $restaurantResult = mysqli_stmt_get_result($restaurantQuery);
-        $rows = $restaurantResult ? mysqli_fetch_assoc($restaurantResult) : null;
+        if (!$restaurantResult) {
+            error_log('Unable to retrieve restaurant lookup results: ' . mysqli_stmt_error($restaurantQuery));
+            mysqli_stmt_close($restaurantQuery);
+            http_response_code(500);
+            exit('Unable to load this restaurant.');
+        }
+        $rows = mysqli_fetch_assoc($restaurantResult);
+        mysqli_free_result($restaurantResult);
         mysqli_stmt_close($restaurantQuery);
         if (!$rows) {
             http_response_code(404);
@@ -232,8 +243,19 @@ $item_total += ($item["price"]*$item["quantity"]);
                                     exit('Unable to load this menu.');
                                 }
                                 mysqli_stmt_bind_param($stmt, 'i', $restaurantId);
-                                mysqli_stmt_execute($stmt);
+                                if (!mysqli_stmt_execute($stmt)) {
+                                    error_log('Unable to execute restaurant menu query: ' . mysqli_stmt_error($stmt));
+                                    mysqli_stmt_close($stmt);
+                                    http_response_code(500);
+                                    exit('Unable to load this menu.');
+                                }
                                 $products = mysqli_stmt_get_result($stmt);
+                                if (!$products) {
+                                    error_log('Unable to retrieve restaurant menu results: ' . mysqli_stmt_error($stmt));
+                                    mysqli_stmt_close($stmt);
+                                    http_response_code(500);
+                                    exit('Unable to load this menu.');
+                                }
 									if (!empty($products)) 
 									{
 									foreach($products as $product)
@@ -272,6 +294,8 @@ $item_total += ($item["price"]*$item["quantity"]);
 <?php
 									  }
 									}
+                                mysqli_free_result($products);
+                                mysqli_stmt_close($stmt);
 									
 								?>
 

@@ -72,6 +72,16 @@ $allRestaurantSource = file_get_contents($root . '/Online-Food-Ordering-System-i
 assert_true(is_string($allRestaurantSource), 'Unable to read the admin restaurant listing page.');
 assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $allRestaurantSource), 'Admin restaurant listing must not suppress runtime errors.');
 assert_true(str_contains($allRestaurantSource, 'Admin restaurant list query failed') && str_contains($allRestaurantSource, 'Unable to load restaurants right now.'), 'Admin restaurant listing must log query failures and show a generic response.');
+$homePageSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/index.php');
+$restaurantPageSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/restaurants.php');
+$dishesPageSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/dishes.php');
+foreach (['Home page' => $homePageSource, 'Restaurant listing page' => $restaurantPageSource, 'Dish listing page' => $dishesPageSource] as $pageName => $pageSource) {
+    assert_true(is_string($pageSource), 'Unable to read ' . $pageName . '.');
+    assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $pageSource), $pageName . ' must not suppress runtime errors.');
+}
+assert_true(str_contains($homePageSource, 'Unable to load popular dishes') && str_contains($homePageSource, 'Unable to load featured restaurants'), 'Home page database failures must be logged.');
+assert_true(str_contains($restaurantPageSource, 'Unable to load restaurant listing') && str_contains($restaurantPageSource, 'Unable to load restaurants right now.'), 'Restaurant listing failures must be logged and handled generically.');
+assert_true(str_contains($dishesPageSource, 'Unable to execute restaurant lookup') && str_contains($dishesPageSource, 'Unable to retrieve restaurant menu results') && str_contains($dishesPageSource, 'Unable to execute restaurant menu query'), 'Dish listing must handle statement execution and result retrieval failures.');
 $categoryUpdateSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_category.php');
 assert_true(is_string($categoryUpdateSource), 'Unable to read the admin category update handler.');
 assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $categoryUpdateSource), 'Admin category updates must not suppress runtime errors.');
