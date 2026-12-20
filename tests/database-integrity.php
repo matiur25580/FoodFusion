@@ -68,6 +68,10 @@ $allMenuSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-
 assert_true(is_string($allMenuSource), 'Unable to read the admin menu listing page.');
 assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $allMenuSource), 'Admin menu listing must not suppress runtime errors.');
 assert_true(str_contains($allMenuSource, 'Admin menu list query failed') && str_contains($allMenuSource, 'Unable to load menu items right now.'), 'Admin menu listing must log query failures and show a generic response.');
+$allRestaurantSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/all_restaurant.php');
+assert_true(is_string($allRestaurantSource), 'Unable to read the admin restaurant listing page.');
+assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $allRestaurantSource), 'Admin restaurant listing must not suppress runtime errors.');
+assert_true(str_contains($allRestaurantSource, 'Admin restaurant list query failed') && str_contains($allRestaurantSource, 'Unable to load restaurants right now.'), 'Admin restaurant listing must log query failures and show a generic response.');
 $categoryUpdateSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_category.php');
 assert_true(is_string($categoryUpdateSource), 'Unable to read the admin category update handler.');
 assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $categoryUpdateSource), 'Admin category updates must not suppress runtime errors.');
