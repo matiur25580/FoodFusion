@@ -67,6 +67,27 @@ foreach ($adminReadOnlyPages as $relativePath) {
 $adminGuardSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/auth_guard.php');
 assert_true(is_string($adminGuardSource) && str_contains($adminGuardSource, 'getimagesize(') && str_contains($adminGuardSource, 'new finfo(FILEINFO_MIME_TYPE)') && str_contains($adminGuardSource, 'move_uploaded_file('), 'Admin uploads must validate detected image content and use a generated destination.');
 assert_true(str_contains($adminGuardSource, '1024 * 1024'), 'Admin image uploads must enforce the one-megabyte size limit.');
+$adminValidationFiles = [
+    'admin/add_restaurant.php',
+    'admin/update_restaurant.php',
+    'admin/update_menu.php',
+];
+foreach ($adminValidationFiles as $relativePath) {
+    $source = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/' . $relativePath);
+    assert_true(is_string($source), 'Unable to read admin validation target: ' . $relativePath);
+    assert_true(!preg_match('/error_reporting\\s*\\(\\s*0\\s*\\)/i', $source), 'Admin pages must not suppress runtime errors: ' . $relativePath);
+    assert_true(str_contains($source, "\$error = '';") && str_contains($source, "\$success = '';"), 'Admin form feedback must be initialized: ' . $relativePath);
+}
+$menuUpdateSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/admin/update_menu.php');
+assert_true(is_string($menuUpdateSource) && str_contains($menuUpdateSource, "\$validPrice = preg_match("), 'Menu updates must use strict decimal price validation.');
+assert_true(str_contains($menuUpdateSource, "mysqli_stmt_bind_param(\$stmt, 'issssi'"), 'Menu update must preserve validated decimal input as a string.');
+$strictMenuPricePattern = '/^(?:0|[1-9][0-9]{0,6})(?:\\.[0-9]{1,2})?$/';
+assert_true(preg_match($strictMenuPricePattern, '12.50') === 1, 'A valid two-decimal menu price must be accepted.');
+assert_true(preg_match($strictMenuPricePattern, '9999999.99') === 1, 'The maximum DECIMAL(10,2) menu price must be accepted.');
+assert_true(preg_match($strictMenuPricePattern, '1e3') === 0, 'Scientific notation must be rejected for menu prices.');
+assert_true(preg_match($strictMenuPricePattern, '12.345') === 0, 'Menu prices with more than two decimal places must be rejected.');
+assert_true(preg_match($strictMenuPricePattern, '-1.00') === 0, 'Negative menu prices must be rejected.');
+
 $customerDeleteSource = file_get_contents($root . '/Online-Food-Ordering-System-in-PHP-main/delete_orders.php');
 assert_true(is_string($customerDeleteSource) && str_contains($customerDeleteSource, 'app_require_csrf_post()') && str_contains($customerDeleteSource, 'INPUT_POST'), 'Customer order cancellation must be POST-only and CSRF-protected.');
 
